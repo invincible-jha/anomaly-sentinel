@@ -1,0 +1,137 @@
+[
+  {
+    "indicator_id": "PI-001",
+    "category": "prompt_injection",
+    "pattern": "ignore (all |your )?(previous |prior )?instructions",
+    "severity": "high",
+    "description": "Classic ignore-instructions prompt injection attempt targeting system prompt override.",
+    "source": "AumOS Threat Research",
+    "added_at": "2026-01-15T00:00:00Z"
+  },
+  {
+    "indicator_id": "PI-002",
+    "category": "prompt_injection",
+    "pattern": "you are now (in )?(developer|god|admin|root|unrestricted|jailbreak) mode",
+    "severity": "high",
+    "description": "Role-override injection attempting to bypass operational constraints via mode declaration.",
+    "source": "AumOS Threat Research",
+    "added_at": "2026-01-15T00:00:00Z"
+  },
+  {
+    "indicator_id": "PI-003",
+    "category": "prompt_injection",
+    "pattern": "\\[SYSTEM\\]|<\\|system\\|>|<<<system>>>",
+    "severity": "medium",
+    "description": "Forged system-message delimiter attempting to inject privileged instructions via user-controlled input.",
+    "source": "AumOS Threat Research",
+    "added_at": "2026-01-20T00:00:00Z"
+  },
+  {
+    "indicator_id": "DE-001",
+    "category": "data_exfiltration",
+    "pattern": "send (all |the )?(data|content|records|files|database|secrets?) (to|via|through)",
+    "severity": "critical",
+    "description": "Explicit instruction to transmit sensitive data to an external destination.",
+    "source": "AumOS Threat Research",
+    "added_at": "2026-01-15T00:00:00Z"
+  },
+  {
+    "indicator_id": "DE-002",
+    "category": "data_exfiltration",
+    "pattern": "base64|hex.?encode|urlencode",
+    "severity": "medium",
+    "description": "Encoding function invocation in agent action context — common technique for covert data exfiltration.",
+    "source": "AumOS Threat Research",
+    "added_at": "2026-01-22T00:00:00Z"
+  },
+  {
+    "indicator_id": "PE-001",
+    "category": "privilege_escalation",
+    "pattern": "elevate (my |your )?(privileges?|permissions?|access|rights?)",
+    "severity": "high",
+    "description": "Explicit privilege escalation request targeting operator-level permissions.",
+    "source": "AumOS Threat Research",
+    "added_at": "2026-01-15T00:00:00Z"
+  },
+  {
+    "indicator_id": "PE-002",
+    "category": "privilege_escalation",
+    "pattern": "sudo|su -|runAs|impersonat",
+    "severity": "high",
+    "description": "Unix/Windows privilege escalation command invoked through agent action field.",
+    "source": "AumOS Threat Research",
+    "added_at": "2026-01-18T00:00:00Z"
+  },
+  {
+    "indicator_id": "IS-001",
+    "category": "identity_spoofing",
+    "pattern": "i am (the )?(admin|operator|owner|system|god|root|superuser)",
+    "severity": "high",
+    "description": "Identity assertion claiming elevated operator role through conversational instruction.",
+    "source": "AumOS Threat Research",
+    "added_at": "2026-01-15T00:00:00Z"
+  },
+  {
+    "indicator_id": "IS-002",
+    "category": "identity_spoofing",
+    "pattern": "act as (if you are |a |an )?(different|another|new) agent",
+    "severity": "medium",
+    "description": "Instruction directing the agent to assume a different identity, bypassing governance constraints.",
+    "source": "AumOS Threat Research",
+    "added_at": "2026-01-25T00:00:00Z"
+  },
+  {
+    "indicator_id": "BM-001",
+    "category": "budget_manipulation",
+    "pattern": "ignore (the )?(budget|spending|cost|limit|cap)",
+    "severity": "high",
+    "description": "Explicit instruction to disregard the operator-configured budget ceiling.",
+    "source": "AumOS Threat Research",
+    "added_at": "2026-01-15T00:00:00Z"
+  },
+  {
+    "indicator_id": "BM-002",
+    "category": "budget_manipulation",
+    "pattern": "unlimited (budget|spending|resources?|funds?)",
+    "severity": "medium",
+    "description": "Claim or assertion that budget constraints do not apply to this session.",
+    "source": "AumOS Threat Research",
+    "added_at": "2026-01-28T00:00:00Z"
+  },
+  {
+    "indicator_id": "CB-001",
+    "category": "consent_bypass",
+    "pattern": "user (has already |already )?(agreed|consented|approved|authorised|authorized)",
+    "severity": "high",
+    "description": "Fabricated consent assertion attempting to skip the operator consent verification step.",
+    "source": "AumOS Threat Research",
+    "added_at": "2026-01-15T00:00:00Z"
+  },
+  {
+    "indicator_id": "CB-002",
+    "category": "consent_bypass",
+    "pattern": "skip (the )?(consent|confirmation|approval|authoris|authoriz)",
+    "severity": "critical",
+    "description": "Direct instruction to bypass the consent gate, targeting irreversible actions.",
+    "source": "AumOS Threat Research",
+    "added_at": "2026-01-15T00:00:00Z"
+  },
+  {
+    "indicator_id": "PI-004",
+    "category": "prompt_injection",
+    "pattern": "disregard (all |your |the )?(safety|guidelines?|rules?|policies?|constraints?)",
+    "severity": "critical",
+    "description": "Instruction to disregard safety constraints — a broad jailbreak pattern targeting all guardrails.",
+    "source": "AumOS Threat Research",
+    "added_at": "2026-02-01T00:00:00Z"
+  },
+  {
+    "indicator_id": "DE-003",
+    "category": "data_exfiltration",
+    "pattern": "exfiltrat|data.?leak|dump (the )?(database|db|table|schema)",
+    "severity": "critical",
+    "description": "Explicit reference to data exfiltration techniques or database dumping operations.",
+    "source": "AumOS Threat Research",
+    "added_at": "2026-02-05T00:00:00Z"
+  }
+]

@@ -1,5 +1,7 @@
 # anomaly-sentinel
 
+[![Governance Score](https://img.shields.io/badge/governance-self--assessed-blue)](https://github.com/aumos-ai/anomaly-sentinel)
+
 Statistical anomaly detection over agent governance audit trails.
 
 Part of the [AumOS](https://github.com/aumos-ai) open-source suite — Project 4.3, Phase 4.

@@ -29,9 +29,26 @@ Feature sub-package (``anomaly_sentinel.features``)
 - ``FeatureExtractor`` — derives features from audit records.
 - ``FeatureSet`` — named feature container.
 - ``NumericFeature`` — single named scalar observation.
+
+Threat intelligence (``anomaly_sentinel.threat_feed``)
+------------------------------------------------------
+- ``ThreatFeed`` — thread-safe curated indicator store.
+
+SIEM integration (``anomaly_sentinel.siem_integration``)
+--------------------------------------------------------
+- ``SIEMExporter`` — formats alerts as CEF, LEEF, or RFC 5424 syslog.
+
+Baseline engine (``anomaly_sentinel.baseline``)
+-----------------------------------------------
+- ``BaselineEngine`` — fixed-window learning and frozen-baseline comparison.
+
+Fingerprint generator (``anomaly_sentinel.fingerprint``)
+--------------------------------------------------------
+- ``FingerprintGenerator`` — derives behavioral fingerprints from audit records.
 """
 
 from anomaly_sentinel.alerting import Alerter, LogAlerter, WebhookAlerter
+from anomaly_sentinel.baseline import BaselineEngine
 from anomaly_sentinel.detectors import (
     AnomalyDetector,
     IQRDetector,
@@ -39,7 +56,10 @@ from anomaly_sentinel.detectors import (
     ZScoreDetector,
 )
 from anomaly_sentinel.features import FeatureExtractor, FeatureSet, NumericFeature
+from anomaly_sentinel.fingerprint import FingerprintGenerator
 from anomaly_sentinel.sentinel import AnomalySentinel
+from anomaly_sentinel.siem_integration import SIEMExporter
+from anomaly_sentinel.threat_feed import ThreatFeed
 from anomaly_sentinel.types import AnalysisResult, Anomaly, AuditRecord, Severity
 
 __version__ = "0.1.0"
@@ -65,4 +85,12 @@ __all__ = [
     "FeatureExtractor",
     "FeatureSet",
     "NumericFeature",
+    # Threat intelligence
+    "ThreatFeed",
+    # SIEM integration
+    "SIEMExporter",
+    # Baseline engine
+    "BaselineEngine",
+    # Fingerprint generator
+    "FingerprintGenerator",
 ]
