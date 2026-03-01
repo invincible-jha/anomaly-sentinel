@@ -11,10 +11,12 @@ Public exports:
 
 from anomaly_sentinel.alerting.interface import Alerter
 from anomaly_sentinel.alerting.log import LogAlerter
+from anomaly_sentinel.alerting.slack import SlackAlerter
 from anomaly_sentinel.alerting.webhook import WebhookAlerter
 
 __all__ = [
     "Alerter",
     "WebhookAlerter",
     "LogAlerter",
+    "SlackAlerter",
 ]

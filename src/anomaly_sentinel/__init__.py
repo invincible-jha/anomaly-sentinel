@@ -47,7 +47,9 @@ Fingerprint generator (``anomaly_sentinel.fingerprint``)
 - ``FingerprintGenerator`` — derives behavioral fingerprints from audit records.
 """
 
-from anomaly_sentinel.alerting import Alerter, LogAlerter, WebhookAlerter
+from anomaly_sentinel.alerting import Alerter, LogAlerter, SlackAlerter, WebhookAlerter
+from anomaly_sentinel.config import AnomalyConfig, DEFAULT_CONFIG, MetricConfigRegistry
+from anomaly_sentinel.false_positives import FalsePositiveTracker, SuppressionRecord
 from anomaly_sentinel.baseline import BaselineEngine
 from anomaly_sentinel.detectors import (
     AnomalyDetector,
@@ -81,6 +83,14 @@ __all__ = [
     "Alerter",
     "WebhookAlerter",
     "LogAlerter",
+    "SlackAlerter",
+    # Configuration
+    "AnomalyConfig",
+    "DEFAULT_CONFIG",
+    "MetricConfigRegistry",
+    # False positive tracking
+    "FalsePositiveTracker",
+    "SuppressionRecord",
     # Features
     "FeatureExtractor",
     "FeatureSet",

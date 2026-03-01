@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "anomaly-sentinel"
+name = "aumos-anomaly-sentinel"
 version = "0.1.0"
 description = "Statistical anomaly detection over agent governance audit trails."
 readme = "README.md"
